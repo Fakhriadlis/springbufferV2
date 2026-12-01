@@ -14,7 +14,7 @@
    IDEA   : poster peringatan di jalan rusak malam hari — aspal gelap, pita kuning, huruf besar kapital.
    PICTURE: foto & video asli saja: jalan berlubang, produk & sparepart tanpa latar, rekaman di jalan.
    COLOUR & TYPE: aspal #0d0d0c / #141412, kuning #ffd000; Plus Jakarta Sans 800 kapital (judul, gaya Hurricane XCS) + Inter (isi).
-   LAYOUT : loader → hero foto → pita bersilang → pita-pita gelap; dua bagian video kiri-kanan layar penuh. */
+   LAYOUT : loader → hero foto → pita keunggulan (kata raksasa + sorot emas) → pita-pita gelap; dua bagian video kiri-kanan layar penuh. */
 :root{--bg:#0d0d0c;--bg2:#141412;--card:#1b1b18;--card2:#232320;--line:#2e2d29;--tx:#f3f2ed;--mut:#aeaca4;--y:#ffd000;--y2:#ffb000;--ez:cubic-bezier(.22,1,.36,1);--fd:'Plus Jakarta Sans',system-ui,sans-serif;--fb:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg);font-synthesis:none}
@@ -41,7 +41,7 @@ mark{color:#fff;font-weight:700;background:linear-gradient(transparent 58%,rgba(
 .alt{background:var(--bg2);border-block:1px solid var(--line)}
 .glow::before{content:"";position:absolute;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,208,0,.10),transparent);top:-260px;right:-200px;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(-120px,120px)}}
-.ghost{position:absolute;left:0;top:clamp(14px,3vw,40px);font:800 clamp(6rem,17vw,15rem)/.85 var(--fd);letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.055);white-space:nowrap;pointer-events:none;user-select:none;z-index:0;animation:ghost 40s linear infinite alternate}
+.ghost{position:absolute;left:0;top:clamp(14px,3vw,40px);font:800 clamp(6rem,17vw,15rem)/.85 'GT Caps',var(--fd);letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.055);white-space:nowrap;pointer-events:none;user-select:none;z-index:0;animation:ghost 40s linear infinite alternate}
 @keyframes ghost{to{transform:translateX(-30%)}}
 .tag{display:inline-flex;align-items:center;gap:12px;font:800 .78rem/1 var(--fd);letter-spacing:.18em;text-transform:uppercase;color:var(--y);margin-bottom:20px}
 .tag::before{content:"";width:34px;height:3px;background:var(--y);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ez) .2s}
@@ -175,18 +175,34 @@ body.ready .hero h1 .li{transform:none}
 @media(min-width:601px){.btn .sm{display:none}}
 @media(max-width:380px){.btn{padding:0 14px;gap:8px;font-size:.8rem;letter-spacing:.03em}.btn .ar{display:none}.btn svg{width:20px;height:20px}}
 
-/* ---------- PITA BERSILANG ---------- */
-.tapes{position:relative;height:clamp(120px,14vw,170px);overflow:hidden;margin-top:-24px;z-index:3}
-.tape{position:absolute;left:-6%;right:-6%;top:50%;overflow:hidden}
-.tape .tr{display:flex;width:max-content;animation:mq4 30s linear infinite}
-.tape span{font:800 1.02rem/1 var(--fd);letter-spacing:.04em;text-transform:uppercase;padding:16px 22px;white-space:nowrap}
-.t1{top:43%;background:var(--y);color:#111;transform:translateY(-50%) rotate(-3.2deg);z-index:2;box-shadow:0 12px 40px rgba(255,190,0,.3)}
-.t2{top:60%;background:#111;color:var(--y);transform:translateY(-50%) rotate(2.6deg);z-index:1;padding:8px 0}
-.t2::before,.t2::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,var(--y) 0 10px,#111 10px 20px)}
-.t2::before{top:0}.t2::after{bottom:0}
-.t2 .tr{animation-direction:reverse;animation-duration:36s}
+/* ---------- PITA KEUNGGULAN: KATA RAKSASA + SOROT EMAS ---------- */
+/* huruf kapital Plus Jakarta Sans 800 dengan kontur yang dibersihkan, supaya garis tepinya tidak menampilkan simpul di sambungan huruf; dipakai juga oleh .ghost (lisensi OFL) */
+@font-face{font-family:'GT Caps';src:url(data:font/woff2;base64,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) format('woff2');font-weight:800;font-display:block}
+.gt{position:relative;z-index:3;margin-top:-18px;padding:4px 0 22px;overflow:hidden;background:radial-gradient(42% 70% at 50% 40%,rgba(255,208,0,.10),transparent 70%)}
+.gt-row{position:relative;height:clamp(78px,10.6vw,142px)}
+.gt-line,.gt-line2{display:flex;align-items:center;width:max-content;white-space:nowrap;will-change:transform}
+.gt-line{position:absolute;left:0;top:0;height:100%;gap:clamp(16px,2.6vw,36px)}
+.gt-line span{font:800 clamp(3.6rem,9.4vw,7.6rem)/1 'GT Caps',var(--fd);letter-spacing:-.035em;text-transform:uppercase}
+.gt-line img{flex:none;width:clamp(58px,9.2vw,122px);height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.6))}
+.gt-out span{color:transparent;-webkit-text-stroke:1.6px rgba(255,208,0,.42)}
+.gt-out img{transform:rotate(calc(var(--r,0deg) + var(--b,0deg)))}
+.gt-gw{position:absolute;inset:0;opacity:0;transition:opacity 1.4s var(--ez) .15s;-webkit-mask:radial-gradient(ellipse 26% 100% at 50% 50%,#000 42%,transparent 74%);mask:radial-gradient(ellipse 26% 100% at 50% 50%,#000 42%,transparent 74%)}
+.gt-gold span{background:linear-gradient(100deg,#FFF7B0 0%,#FFE445 22%,#FCCD05 42%,#FFB300 68%,#FF8A00 88%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.gt-gold img{visibility:hidden}
+.gt-beam{position:absolute;left:50%;top:-12%;bottom:-12%;width:30%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 50%,rgba(255,220,90,.12),transparent 70%);pointer-events:none;opacity:0;transition:opacity 1.4s var(--ez) .15s}
+.gt.on .gt-gw,.gt.on .gt-beam{opacity:1}
+.gt-sub{position:relative;margin-top:6px;overflow:hidden}
+.gt-line2{position:relative;gap:26px}
+.gt-line2 span{font:800 1.02rem/1 var(--fd);letter-spacing:.14em;color:#d9d7cf;text-transform:uppercase}
+.gt-line2 i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 10px var(--y)}
 @keyframes mq4{to{transform:translateX(-25%)}}
-@media(max-width:600px){.tape span{font-size:.8rem;padding:13px 14px}.tapes{height:150px}.t1{top:38%}.t2{top:66%}}
+@media(max-width:600px){
+  .gt{margin-top:-10px;padding-bottom:18px}
+  .gt-out span{-webkit-text-stroke-width:1.2px}
+  .gt-gw{-webkit-mask:radial-gradient(ellipse 44% 100% at 50% 50%,#000 42%,transparent 74%);mask:radial-gradient(ellipse 44% 100% at 50% 50%,#000 42%,transparent 74%)}
+  .gt-line2{gap:14px}
+  .gt-line2 span{font-size:.72rem}
+}
 
 /* ---------- MASALAH ---------- */
 .mhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:end}
@@ -672,9 +688,13 @@ footer .fl2{font:800 1rem/1 var(--fd);letter-spacing:.04em;color:#fff;display:bl
   </div>
 </section>
 
-<div class="tapes" aria-hidden="true">
-  <div class="tape t2"><div class="tr" data-items="Redam getaran|Bodi lebih stabil|Penumpang lebih nyaman|Free test drive"></div></div>
-  <div class="tape t1"><div class="tr" data-items="Teknologi Jerman|Diamond Polyurethane|Tanpa potong per|Garansi seumur hidup|Free home service"></div></div>
+<div class="gt" id="gt" aria-hidden="true" data-words="Redam getaran|Bodi lebih stabil|Penumpang lebih nyaman|Free test drive">
+  <div class="gt-row">
+    <div class="gt-line gt-out"></div>
+    <div class="gt-gw"><div class="gt-line gt-gold"></div></div>
+    <span class="gt-beam"></span>
+  </div>
+  <div class="gt-sub"><div class="gt-line2" data-items="Teknologi Jerman|Diamond Polyurethane|Tanpa potong per|Garansi seumur hidup|Free home service"></div></div>
 </div>
 
 <!-- MASALAH -->
@@ -987,11 +1007,67 @@ const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el
 const WA = '6285286285315', DEF = 'Halo, saya tertarik dengan Hurricane Spring Buffer.';
 $$('a.wa').forEach(a => { a.href = 'https://api.whatsapp.com/send?phone=' + WA + '&text=' + encodeURIComponent(a.dataset.msg || DEF); });
 
-/* Pita bersilang */
-$$('.tape .tr, .ftd-tape .tr').forEach(tr => {
+/* Pita "Free test drive" */
+$$('.ftd-tape .tr').forEach(tr => {
   const one = tr.dataset.items.split('|').map(t => '<span>' + t + '</span><span>✦</span>').join('');
   tr.innerHTML = one + one + one + one;
 });
+
+/* Pita keunggulan: kata raksasa terisi emas saat lewat sorot di tengah */
+(() => {
+  const gt = $('#gt'); if (!gt) return;
+  const out = $('.gt-out', gt), gold = $('.gt-gold', gt), sub = $('.gt-line2', gt);
+  const PROD = $('#pImg').getAttribute('src');
+  const words = gt.dataset.words.split('|'), items = sub.dataset.items.split('|'), tilt = [-18, 14, -8, 10];
+  const big = () => { const f = document.createDocumentFragment(); words.forEach((w, i) => { const s = document.createElement('span'), im = new Image(); s.textContent = w; im.alt = ''; im.decoding = 'async'; im.src = PROD; im.style.setProperty('--b', tilt[i % tilt.length] + 'deg'); f.append(s, im); }); return f; };
+  const small = () => { const f = document.createDocumentFragment(); items.forEach(t => { const s = document.createElement('span'); s.textContent = t; f.append(s, document.createElement('i')); }); return f; };
+  const n1 = words.length * 2, n2 = items.length * 2;
+  let w1 = 0, w2 = 0, rad = 60, x1 = 0, x2 = 0, dist = 0, boost = 0, lastY = scrollY, lastT = 0, raf = 0, seen = false, placed = false;
+  const gap = (el, n) => el.children[n].offsetLeft - el.children[0].offsetLeft;
+  const fill = (el, mk, n) => {
+    if (el.children.length < 2 * n) { el.append(mk()); el.append(mk()); }
+    const w = gap(el, n);
+    while (w > 0 && el.children.length / n * w < gt.clientWidth + w) el.append(mk());
+    return w;
+  };
+  const render = () => {
+    const sk = Math.min(boost * 1.3, 7), t = 'translate3d(' + x1.toFixed(1) + 'px,0,0) skewX(' + (-sk).toFixed(2) + 'deg)';
+    out.style.transform = t; gold.style.transform = t;
+    sub.style.transform = 'translate3d(' + x2.toFixed(1) + 'px,0,0)';
+    out.style.setProperty('--r', (-dist / rad * 57.2958 % 360).toFixed(1) + 'deg');
+  };
+  const measure = () => {
+    w1 = fill(out, big, n1); fill(gold, big, n1); w2 = fill(sub, small, n2);
+    rad = (out.querySelector('img').offsetWidth || 120) / 2;
+    if (!placed && w1) { const s = out.children[2]; x1 = gt.clientWidth / 2 - (s.offsetLeft + s.offsetWidth / 2); x2 = -w2 * .37; placed = true; }
+    if (w1) { x1 %= w1; if (x1 > 0) x1 -= w1; }
+    if (w2) { x2 %= w2; if (x2 > 0) x2 -= w2; }
+    render();
+  };
+  const tick = t => {
+    const dt = lastT ? Math.min(.05, (t - lastT) / 1000) : 0; lastT = t;
+    const y = scrollY, dy = Math.abs(y - lastY); lastY = y;
+    const aim = Math.min(dy * .2, 5);
+    boost += (aim - boost) * (aim > boost ? .22 : .035);
+    const m = innerWidth <= 600, v1 = (m ? 34 : 52) * (1 + boost), v2 = (m ? 26 : 38) * (1 + boost);
+    if (w1) { x1 -= v1 * dt; while (x1 <= -w1) x1 += w1; }
+    if (w2) { x2 += v2 * dt; while (x2 > 0) x2 -= w2; }
+    dist += v1 * dt;
+    render();
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!raf && !reduce) { lastT = 0; lastY = scrollY; raf = requestAnimationFrame(tick); } };
+  const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  measure();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { if (!seen) placed = false; measure(); });
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => measure());
+  let rs = 0; addEventListener('resize', () => { cancelAnimationFrame(rs); rs = requestAnimationFrame(measure); });
+  new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return stop();
+    start();
+    if (!seen && e.intersectionRatio >= .35) { seen = true; gt.classList.add('on'); if (!reduce) boost = 5; }
+  }), { threshold: [0, .35, .7] }).observe(gt);
+})();
 
 /* Judul: pecah jadi kata untuk animasi */
 $$('h2.split').forEach(h => {
