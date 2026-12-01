@@ -366,6 +366,19 @@ body.ready .hero h1 .li{transform:none}
   .vmedia .lbl{right:14px;top:14px}
 }
 
+/* ---------- BUKTI: VIDEO LANDSCAPE SELEBAR LAYAR ---------- */
+.vfullw{position:relative;z-index:1;margin-top:clamp(30px,4vw,52px);width:100%;aspect-ratio:16/9;max-height:88vh}
+.vclip{position:absolute;inset:0;background:#000;border-block:3px solid var(--y);box-shadow:0 0 50px rgba(255,190,0,.2);clip-path:inset(-70px 50%);transition:clip-path 1.5s var(--ez)}
+.vfullw.in .vclip{clip-path:inset(-70px 0)}
+.vfullw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%}
+.vfullw .lbl{left:max(20px,calc((100% - 1180px) / 2));top:18px;z-index:2}
+.pfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px;margin-top:clamp(26px,4vw,42px)}
+.pfoot .ticks{margin:0;flex:1 1 640px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px}
+.pfoot .act{margin:0}
+@media(max-width:860px){.pfoot .ticks{grid-template-columns:1fr;flex-basis:100%}}
+@media(max-width:600px){.vclip{border-block-width:2px}.vfullw .lbl{left:12px;top:12px;font-size:.62rem;padding:7px 9px}.pfoot .act{width:100%}.pfoot .act .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.vclip{clip-path:none}}
+
 /* ---------- BUKTI DETAIL ---------- */
 .lbl{position:absolute;left:12px;top:12px;background:var(--y);color:#111;font:800 .74rem/1 var(--fd);padding:8px 11px;border-radius:8px;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:7px;align-items:center}
 .lbl::before{content:"";width:7px;height:7px;border-radius:50%;background:#d0201a;animation:blink2 1s steps(2) infinite}
@@ -772,20 +785,19 @@ footer .fl2{font:800 1rem/1 var(--fd);letter-spacing:.04em;color:#fff;display:bl
   </div>
 </section>
 
-<!-- BUKTI: VIDEO KIRI, TEKS KANAN -->
-<section class="vsplit" id="bukti">
-  <div class="vmedia cmp">
-    <div class="vhalves">
-      <div class="vhalf"><video id="ftVid" muted loop playsinline preload="none" data-src="https://fakhriadlis.github.io/springbuffer/assets/video/FORTUNER.mp4" aria-label="Video perbandingan mobil sebelum dan sesudah memakai Spring Buffer"></video><span class="vchip bad">Sebelum</span></div>
-      <div class="vhalf"><canvas id="ftCv" aria-hidden="true"></canvas><span class="vchip good">Sesudah</span></div>
-    </div>
-    <span class="vvs" aria-hidden="true">VS</span>
-    <span class="lbl">Rekaman asli</span>
+<!-- BUKTI: VIDEO LANDSCAPE SELEBAR LAYAR -->
+<section class="band glow" id="bukti">
+  <div class="wrap mhead">
+    <div><p class="tag">Buktinya</p><h2 class="split">Direkam di jalan, <span class="y">bukan dianimasikan.</span></h2></div>
+    <p class="sub rv">Mobil yang sama, jalan yang sama. <mark>Kiri sebelum, kanan sesudah</mark> memakai Spring Buffer.</p>
   </div>
-  <div class="vtext">
-    <p class="tag">Buktinya</p>
-    <h2 class="split">Direkam di jalan, <span class="y">bukan dianimasikan.</span></h2>
-    <p class="sub rv">Mobil yang sama, jalan yang sama. <mark>Atas sebelum, bawah sesudah</mark> memakai Spring Buffer.</p>
+  <div class="vfullw" id="ftWide">
+    <div class="vclip">
+      <video muted loop playsinline preload="none" data-src="https://fakhriadlis.github.io/springbuffer/assets/video/FORTUNER.mp4" aria-label="Video perbandingan mobil sebelum dan sesudah memakai Spring Buffer"></video>
+      <span class="lbl">Rekaman asli</span>
+    </div>
+  </div>
+  <div class="wrap pfoot">
     <ul class="ticks rv">
       <li><svg><use href="#chk"/></svg><span>Getaran saat melindas lubang terasa lebih halus.</span></li>
       <li><svg><use href="#chk"/></svg><span>Bodi tidak limbung saat menikung.</span></li>
@@ -1122,26 +1134,6 @@ function tween(from, to, D, step, done) {
   requestAnimationFrame(f);
 }
 
-/* Video perbandingan: atas = sebelum (videonya), bawah = sesudah (digambar dari video yang sama) */
-const ftVid = $('#ftVid'), ftCv = $('#ftCv'), ftCtx = ftCv.getContext('2d');
-let ftOn = false;
-const sizeCv = () => { const r = ftCv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); ftCv.width = Math.max(1, Math.round(r.width * d)); ftCv.height = Math.max(1, Math.round(r.height * d)); };
-if ('ResizeObserver' in window) new ResizeObserver(sizeCv).observe(ftCv); else addEventListener('resize', sizeCv);
-sizeCv();
-function drawFt() {
-  if (!ftOn) return;
-  const vw = ftVid.videoWidth, vh = ftVid.videoHeight;
-  if (vw && ftVid.readyState >= 2) {
-    const cw = ftCv.width, ch = ftCv.height, x0 = vw * .503, hw = vw * .492;
-    const s = Math.max(cw / hw, ch / vh), sw = cw / s, sh = ch / s;
-    try { ftCtx.drawImage(ftVid, x0 + (hw - sw) / 2, (vh - sh) * .96, sw, sh, 0, 0, cw, ch); } catch (e) {}
-  }
-  requestAnimationFrame(drawFt);
-}
-new IntersectionObserver(es => {
-  const on = es[0].isIntersecting;
-  if (on && !ftOn) { ftOn = true; requestAnimationFrame(drawFt); } else if (!on) ftOn = false;
-}).observe($('#bukti'));
 
 /* Harga: turun dari Rp30 juta ke Rp2,75 juta, lalu cap hemat */
 const drop = $('#drop'), save = $('#save'), good = $('#goodCard');
@@ -1175,14 +1167,14 @@ const io = new IntersectionObserver(es => es.forEach(en => {
   io.unobserve(t);
 }), { threshold: .18 });
 const vio = new IntersectionObserver(es => es.forEach(en => {
-  const vids = en.target.tagName === 'VIDEO' ? [en.target] : $$('.vmedia video', en.target);
+  const vids = en.target.tagName === 'VIDEO' ? [en.target] : $$('.vmedia video, .vfullw video', en.target);
   vids.forEach(v => {
     if (en.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     else if (v.src) v.pause();
   });
 }), { threshold: .2 });
-$$('video[data-src]').forEach(v => { if (!v.closest('.vmedia')) vio.observe(v); });
-$$('.vsplit').forEach(sec => vio.observe(sec));
+$$('video[data-src]').forEach(v => { if (!v.closest('.vmedia, .vfullw')) vio.observe(v); });
+$$('.vsplit, .vfullw').forEach(sec => vio.observe(sec));
 
 /* Nav, tombol melayang, parallax hero */
 const nav = $('#nav'), fab = $('#fab'), hpar = $('#hpar');
@@ -1247,7 +1239,7 @@ function reveal() {
   $$('.hero .rv').forEach(el => el.classList.add('in'));
   setTimeout(() => { $('#facts').classList.add('in'); const fc = $('#fcnt'); if (!reduce) tween(0, 2.75, 1400, v => fc.textContent = v.toFixed(2).replace('.', ',')); }, 450);
   setTimeout(() => { if (!reduce) restart($('#hjolt'), 'go'); }, 380);
-  $$('.rv, .rv-s, .tag, .split, .ps-rail, .pc, .vsplit, #meter, #chips, #cmp, #tdBox').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
+  $$('.rv, .rv-s, .tag, .split, .ps-rail, .pc, .vsplit, .vfullw, #meter, #chips, #cmp, #tdBox').forEach(el => { if (!el.closest('.hero')) io.observe(el); });
   setTimeout(() => loader.remove(), 1100);
 }
 requestAnimationFrame(frame);
